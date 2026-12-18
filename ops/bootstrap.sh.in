@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# 协屿 1.0.1 | 宝塔 Linux + Apache 2.4 | 自包含安装器
+# 上传到 /root/ 后运行 bash /root/xieyu-apache.sh
+# --verify 仅核验内置程序，--check 环境检查，--status 运行状态，--detach 撤回代理。
+# 需要 Node.js 24.x、systemd >= 235、Python >= 3.7 和 curl。
+# 不下载或安装第三方软件，不变更宝塔面板入口、防火墙、DNS 或证书。
+set -eu
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+unset PYTHONPATH PYTHONHOME
+py=''
+for bin in /usr/bin/python3 /usr/local/bin/python3 /www/server/panel/pyenv/bin/python3 /www/server/panel/pyenv/bin/python; do
+    if [ -x "$bin" ] && "$bin" -I -c 'import sys; sys.exit(sys.version_info < (3,7))' 2>/dev/null; then
+        py=$bin
+        break
+    fi
+done
+if [ -z "$py" ]; then
+    echo '未检测到 Python 3.7 或更高版本，请检查系统或宝塔 Python 环境。' >&2
+    exit 1
+fi
+exec "$py" -I -X utf8 - "$0" "$@" 3<&0 <<'__XIEYU_INSTALLER_PY__'

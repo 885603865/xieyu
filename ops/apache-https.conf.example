@@ -1,0 +1,15 @@
+# Only include in the dedicated Apache TLS virtual host.
+ProxyRequests Off
+ProxyPreserveHost On
+ProxyAddHeaders Off
+RequestHeader set X-Real-IP "expr=%{REMOTE_ADDR}"
+RequestHeader set X-Forwarded-Proto "https"
+ProxyPass "/.well-known/" "!"
+ProxyPass "/" "http://127.0.0.1:3210/" connectiontimeout=5 timeout=135 retry=0
+ProxyPassReverse "/" "http://127.0.0.1:3210/"
+<Location "/api/space">
+    LimitRequestBody 31457280
+</Location>
+<IfModule mod_cache.c>
+    CacheDisable /
+</IfModule>
