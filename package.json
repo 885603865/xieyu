@@ -1,0 +1,28 @@
+{
+  "name": "xieyu",
+  "private": true,
+  "version": "1.0.1",
+  "description": "协屿 · 可自托管的团队工作台、项目看板和共享文档",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node ops/build.mjs",
+    "test": "node --test tests/integration.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "lucide-react": "1.31.0",
+    "zod": "3.25.76",
+    "esbuild": "0.28.0",
+    "typescript": "5.9.3",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3"
+  },
+  "license": "MIT"
+}
